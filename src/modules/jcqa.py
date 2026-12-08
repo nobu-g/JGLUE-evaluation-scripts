@@ -37,18 +37,18 @@ class JCommonsenseQAModule(BaseModule):
         out: MultipleChoiceModelOutput = self(batch)
         assert out.logits is not None
         predictions = torch.argmax(out.logits, dim=1)  # (b)
-        self.metric.update(predictions, batch["labels"])  # ty: ignore[invalid-argument-type]
+        self.metric.update(predictions, batch["labels"])
 
     def on_validation_epoch_end(self) -> None:
-        self.log("valid/accuracy", self.metric.compute())  # ty: ignore[missing-argument]
+        self.log("valid/accuracy", self.metric.compute())
         self.metric.reset()
 
     def test_step(self, batch: Any) -> None:
         out: MultipleChoiceModelOutput = self(batch)
         assert out.logits is not None
         predictions = torch.argmax(out.logits, dim=1)  # (b)
-        self.metric.update(predictions, batch["labels"])  # ty: ignore[invalid-argument-type]
+        self.metric.update(predictions, batch["labels"])
 
     def on_test_epoch_end(self) -> None:
-        self.log("test/accuracy", self.metric.compute())  # ty: ignore[missing-argument]
+        self.log("test/accuracy", self.metric.compute())
         self.metric.reset()

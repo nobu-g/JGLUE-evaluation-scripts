@@ -50,19 +50,14 @@ class JSQuADModule(BaseModule):
         assert dataloader is not None
         dataset: JSQuADDataset = dataloader.dataset
         self.metric.update(
-            batch["example_ids"],  # ty: ignore[invalid-argument-type]
+            batch["example_ids"],
             out.start_logits,
             out.end_logits,
             dataset,
         )
 
     def on_validation_epoch_end(self) -> None:
-        self.log_dict(
-            {
-                f"valid/{key}": value
-                for key, value in self.metric.compute().items()  # ty: ignore[missing-argument]
-            }
-        )
+        self.log_dict({f"valid/{key}": value for key, value in self.metric.compute().items()})
         self.metric.reset()
 
     def test_step(self, batch: dict[str, torch.Tensor]) -> None:
@@ -73,17 +68,12 @@ class JSQuADModule(BaseModule):
         assert dataloader is not None
         dataset: JSQuADDataset = dataloader.dataset
         self.metric.update(
-            batch["example_ids"],  # ty: ignore[invalid-argument-type]
+            batch["example_ids"],
             out.start_logits,
             out.end_logits,
             dataset,
         )
 
     def on_test_epoch_end(self) -> None:
-        self.log_dict(
-            {
-                f"test/{key}": value
-                for key, value in self.metric.compute().items()  # ty: ignore[missing-argument]
-            }
-        )
+        self.log_dict({f"test/{key}": value for key, value in self.metric.compute().items()})
         self.metric.reset()
